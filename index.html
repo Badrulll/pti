@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRIDEX — Pegasus Concept Store</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Libraries: Lenis (Smooth Scroll), Anime.js, Lucide Icons -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Custom Cursor Glow (Desktop) -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand">
+      <svg width="28" height="16" viewBox="0 0 28 16" fill="none">
+        <path d="M2 13L11.5 2L14 9L26 3L16 14H2Z" fill="currentColor" />
+      </svg>
+      <span>STRIDEX</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#collection">Collection</a>
+      <a href="#detail">Detail</a>
+      <a href="#features">Tech</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="openSearchBtn" aria-label="Search">
+        <i data-lucide="search"></i>
+      </button>
+      <button class="icon-btn" id="openWishlistBtn" aria-label="Wishlist">
+        <i data-lucide="heart"></i>
+        <span class="badge" id="wishlistBadge">0</span>
+      </button>
+      <button class="icon-btn" id="openCartBtn" aria-label="Shopping Bag">
+        <i data-lucide="shopping-bag"></i>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (Konsep awal video) -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-text" id="heroBgText">PEGASUS</div>
+
+      <div class="hero-content">
+        <div class="hero-left reveal-hero">
+          <span class="hero-tag" id="heroTag">NEW RELEASE · 2026</span>
+          <h1 class="hero-title" id="heroTitle">Pegasus Plus</h1>
+          <p class="hero-desc" id="heroDesc">
+            Dirancang dengan bantalan ZoomX ultra-ringan dan upper bernapas untuk responsivitas maksimal di setiap langkah.
+          </p>
+
+          <!-- Thumbnail / Variant Switcher di sisi kiri (seperti video) -->
+          <div class="hero-thumbs" id="heroThumbs">
+            <!-- Di-render otomatis via JS -->
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="hero-shoe-wrap" id="heroShoeWrap">
+            <img
+              id="heroShoeImg"
+              src="assets/nike-merah.png"
+              alt="Featured Sneaker"
+              class="hero-shoe-img"
+            />
+            <div class="hero-shoe-shadow"></div>
+          </div>
+        </div>
+
+        <div class="hero-right reveal-hero">
+          <div class="hero-price-box">
+            <span class="hero-price-label">Retail Price</span>
+            <div class="hero-price" id="heroPrice">Rp 3.199.000</div>
+          </div>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" id="heroQuickAddBtn">
+              <i data-lucide="shopping-bag"></i> Add to Bag
+            </button>
+            <a href="#detail" class="btn btn-ghost">Explore Detail</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#collection" class="scroll-indicator" aria-label="Scroll down">
+        <span>Scroll to explore</span>
+        <i data-lucide="arrow-down"></i>
+      </a>
+    </section>
+
+    <!-- 2. COLLECTION SHOWCASE (3 Sepatu berdampingan seperti video) -->
+    <section class="collection-section" id="collection">
+      <div class="section-header reveal-on-scroll">
+        <div>
+          <span class="section-eyebrow">CURATED LINEUP</span>
+          <h2 class="section-title">Choose Your Stride</h2>
+        </div>
+
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="running">Running</button>
+          <button class="filter-tab" data-filter="trail">Trail</button>
+          <button class="filter-tab" data-filter="lifestyle">Lifestyle</button>
+        </div>
+      </div>
+
+      <div class="collection-grid" id="collectionGrid">
+        <!-- Kartu sepatu di-render via JS -->
+      </div>
+    </section>
+
+    <!-- 3. PRODUCT DETAIL SECTION (Grid 2x2 kiri, info + size grid kanan seperti video) -->
+    <section class="detail-section" id="detail">
+      <div class="detail-container">
+        <!-- Gallery 2x2 -->
+        <div class="detail-gallery reveal-on-scroll" id="detailGallery">
+          <!-- Di-render via JS -->
+        </div>
+
+        <!-- Product Info & Actions -->
+        <div class="detail-info reveal-on-scroll">
+          <div class="breadcrumb" id="detailBreadcrumb">
+            Men's / Running / Pegasus Series
+          </div>
+
+          <div class="detail-title-row">
+            <h2 class="detail-title" id="detailTitle">Pegasus Plus</h2>
+            <button class="wishlist-toggle" id="detailWishlistBtn" aria-label="Add to wishlist">
+              <i data-lucide="heart"></i>
+            </button>
+          </div>
+
+          <p class="detail-subtitle" id="detailSubtitle">Road Running Shoes</p>
+
+          <div class="detail-meta-row">
+            <span class="detail-price" id="detailPrice">Rp 3.199.000</span>
+            <span class="detail-rating">
+              <i data-lucide="star" class="star-filled"></i>
+              <span id="detailRating">4.9</span> (128 reviews)
+            </span>
+          </div>
+
+          <!-- Inspiration / Color Variants -->
+          <div class="detail-block">
+            <div class="detail-block-header">
+              <span>Inspiration / Colorways</span>
+              <span class="muted-label" id="selectedColorName">Crimson Pulse</span>
+            </div>
+            <div class="variant-grid" id="detailVariantGrid">
+              <!-- Di-render via JS -->
+            </div>
+          </div>
+
+          <!-- Size Selector Grid -->
+          <div class="detail-block">
+            <div class="detail-block-header">
+              <span>Select Size (EU)</span>
+              <button class="text-link" id="openSizeGuideBtn">
+                <i data-lucide="ruler"></i> Size Guide
+              </button>
+            </div>
+            <div class="size-grid" id="sizeGrid">
+              <!-- Di-render via JS -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="detail-actions">
+            <button class="btn btn-outline btn-full" id="openCustomizeBtn">
+              <i data-lucide="palette"></i> Customize Colors
+            </button>
+            <button class="btn btn-dark btn-full" id="detailAddToBagBtn">
+              <i data-lucide="shopping-bag"></i> Add to Bag
+            </button>
+          </div>
+
+          <!-- Specs Accordion -->
+          <div class="accordion">
+            <button class="accordion-trigger">
+              <span>Specification & Materials</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p id="detailSpecs">
+                Upper Flyknit berlapis ganda, midsole ZoomX foam penuh, bobot 245g (size 42), heel-to-toe drop 10mm, outsole karet waffle tahan abrasi.
+              </p>
+            </div>
+          </div>
+          <div class="accordion">
+            <button class="accordion-trigger">
+              <span>Shipping & 30-Day Returns</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>Gratis ongkos kirim untuk pembelian di atas Rp 1.500.000. Garansi tukar ukuran gratis hingga 30 hari setelah barang diterima.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURES / TECH SECTION -->
+    <section class="features-section" id="features">
+      <div class="features-grid">
+        <div class="feature-card reveal-on-scroll">
+          <i data-lucide="zap"></i>
+          <h3>ZoomX Energy Return</h3>
+          <p>Responsivitas hingga 85% energi balik untuk langkah lebih efisien di jarak jauh maupun sprint.</p>
+        </div>
+        <div class="feature-card reveal-on-scroll">
+          <i data-lucide="wind"></i>
+          <h3>Breathable Knit</h3>
+          <p>Sirkulasi udara 360° menjaga kaki tetap sejuk dan kering bahkan di cuaca tropis.</p>
+        </div>
+        <div class="feature-card reveal-on-scroll">
+          <i data-lucide="shield-check"></i>
+          <h3>All-Weather Grip</h3>
+          <p>Pola traksi multi-arah yang mencengkeram kuat di aspal basah maupun lintasan trail.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">STRIDEX</div>
+        <p class="footer-copy">Modern footwear crafted for speed, comfort, and daily elegance.</p>
+      </div>
+      <div class="footer-newsletter">
+        <label for="newsletterEmail">Dapatkan info rilis eksklusif</label>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="emailkamu@domain.com" required />
+          <button type="submit" class="btn btn-dark">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 STRIDEX Studio. Concept Storefront.</span>
+      <span>Smooth Scroll by Lenis · Motion by Anime.js</span>
+    </div>
+  </footer>
+
+  <!-- DRAWER: SHOPPING BAG / CART -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Shopping Bag (<span id="cartDrawerCount">0</span>)</h3>
+      <button class="icon-btn" id="closeCartBtn"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Render item cart -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Kode promo (coba: RUNNER10)" />
+        <button class="btn btn-outline" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">Rp 0</span>
+      </div>
+      <div class="summary-line" id="discountRow" style="display: none;">
+        <span>Discount (10%)</span>
+        <span id="cartDiscount">-Rp 0</span>
+      </div>
+      <div class="summary-line total">
+        <span>Total</span>
+        <span id="cartTotal">Rp 0</span>
+      </div>
+      <button class="btn btn-dark btn-full" id="openCheckoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- DRAWER: WISHLIST -->
+  <aside class="drawer" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h3>Saved Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      <button class="icon-btn" id="closeWishlistBtn"><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- MODAL: SEARCH -->
+  <div class="modal" id="searchModal">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h3>Search Footwear</h3>
+        <button class="icon-btn" data-close-modal="searchModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="search-input-wrap">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" placeholder="Cari Pegasus, Trail, Lifestyle..." />
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SIZE GUIDE -->
+  <div class="modal" id="sizeGuideModal">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h3>Size Guide</h3>
+        <button class="icon-btn" data-close-modal="sizeGuideModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="table-wrap">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>EU</th>
+              <th>UK</th>
+              <th>US</th>
+              <th>CM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>38</td><td>5</td><td>6</td><td>24.0</td></tr>
+            <tr><td>39</td><td>6</td><td>7</td><td>24.5</td></tr>
+            <tr><td>40</td><td>6.5</td><td>7.5</td><td>25.0</td></tr>
+            <tr><td>41</td><td>7</td><td>8</td><td>26.0</td></tr>
+            <tr><td>42</td><td>8</td><td>9</td><td>26.5</td></tr>
+            <tr><td>43</td><td>8.5</td><td>9.5</td><td>27.5</td></tr>
+            <tr><td>44</td><td>9.5</td><td>10.5</td><td>28.0</td></tr>
+            <tr><td>45</td><td>10.5</td><td>11.5</td><td>29.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOMIZE SHOE -->
+  <div class="modal" id="customizeModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Customize Accent</h3>
+        <button class="icon-btn" data-close-modal="customizeModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="custom-preview" id="customPreview">
+        <img id="customPreviewImg" src="" alt="Custom Preview" />
+      </div>
+      <div class="custom-controls">
+        <span class="detail-block-header">Pilih Warna Aksen / Laces</span>
+        <div class="swatch-row" id="swatchRow">
+          <button class="swatch active" data-accent="Original" data-filter="none" style="background:#e91e63"></button>
+          <button class="swatch" data-accent="Volt Gold" data-filter="hue-rotate(55deg) saturate(1.2)" style="background:#f59e0b"></button>
+          <button class="swatch" data-accent="Cyber Blue" data-filter="hue-rotate(195deg) saturate(1.1)" style="background:#2563eb"></button>
+          <button class="swatch" data-accent="Emerald" data-filter="hue-rotate(120deg) saturate(1.1)" style="background:#10b981"></button>
+          <button class="swatch" data-accent="Monochrome" data-filter="grayscale(1) contrast(1.08)" style="background:#18181b"></button>
+        </div>
+        <p class="muted-label">Aksen terpilih: <strong id="customAccentLabel">Original</strong></p>
+        <button class="btn btn-dark btn-full" id="saveCustomBtn">Apply Custom & Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHECKOUT -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h3>Checkout</h3>
+        <button class="icon-btn" data-close-modal="checkoutModal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="custName" required placeholder="Masukkan nama lengkap" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="custEmail" required placeholder="nama@email.com" />
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp</label>
+            <input type="tel" id="custPhone" required placeholder="0812xxxxxxxx" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Alamat Pengiriman</label>
+          <textarea id="custAddress" rows="2" required placeholder="Jl. Contoh No. 123, Kota, Kode Pos"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Metode Pembayaran</label>
+          <select id="custPayment">
+            <option value="QRIS Instant">QRIS Instant</option>
+            <option value="Virtual Account BCA">Virtual Account BCA</option>
+            <option value="Virtual Account Mandiri">Virtual Account Mandiri</option>
+            <option value="Credit / Debit Card">Credit / Debit Card</option>
+          </select>
+        </div>
+        <div class="checkout-summary">
+          <span>Total Pembayaran</span>
+          <strong id="checkoutTotal">Rp 0</strong>
+        </div>
+        <button type="submit" class="btn btn-dark btn-full">Place Order</button>
+      </form>
+      <div class="order-success" id="orderSuccess" style="display:none;">
+        <i data-lucide="check-circle-2"></i>
+        <h4>Order Confirmed!</h4>
+        <p id="orderReceiptText"></p>
+        <button class="btn btn-outline" id="finishOrderBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTBOX (Zoom Galeri) -->
+  <div class="modal" id="lightboxModal">
+    <div class="lightbox-wrap">
+      <button class="icon-btn lightbox-close" data-close-modal="lightboxModal">
+        <i data-lucide="x"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Zoom Preview" />
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>
